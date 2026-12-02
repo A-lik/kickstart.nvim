@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -157,6 +157,11 @@ do
   --   and `:help lua-guide-options`
   vim.o.list = true
   vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+  vim.opt.expandtab = true    -- Tab key inserts spaces, not a \t character
+  vim.opt.tabstop = 4         -- how wide an actual \t character is displayed
+  vim.opt.shiftwidth = 4      -- indent size for auto-indent (Enter), >>, <<
+  vim.opt.softtabstop = 4     -- how many spaces the Tab key inserts / Backspace removes
+  vim.opt.smartindent = true  -- indent after { automatically
 
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'
@@ -184,7 +189,8 @@ do
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
+  vim.keymap.set('n', '<C-/>', 'gcc', { remap = true, desc = 'Toggle comment' })
+  vim.keymap.set('v', '<C-/>', 'gc', { remap = true, desc = 'Toggle comment' })
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
   vim.diagnostic.config {
@@ -733,7 +739,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
+    clangd = {},
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
